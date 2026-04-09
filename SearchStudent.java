@@ -2,6 +2,11 @@ public class SearchStudent {
     Students[] listStd = new Students[5];
     int idx;
 
+    public SearchStudent(int size) {
+        listStd= new Students[size];
+    }
+
+
     public void add(Students std) {
         if (idx < listStd.length){
         listStd[idx] = std;
@@ -31,9 +36,9 @@ public class SearchStudent {
 
     public void showPosition(int x, int pos) {
         if(pos != -1) {
-            System.out.println("Data : " + x + " is found in index-" + pos);
+            System.out.println("Data\t: " + x + " is found in index-" + pos);
         } else {
-            System.out.println("Data : " + x + " is not found");
+            System.out.println("Data\t: " + x + " is not found");
         }
     }
 
@@ -48,4 +53,18 @@ public class SearchStudent {
         }
     }
 
+    public int FindBinarySearch(int find, int left, int right) {
+        int mid;
+        if (right >= left) {
+            mid = (left + right) / 2;
+            if (find == listStd[mid].nim) {
+                return (mid);
+            } else if (listStd[mid].nim > find) {
+                return FindBinarySearch(find, left, mid - 1);
+            } else {
+                return FindBinarySearch(find, mid + 1, right);
+            }
+        }
+        return - 1;
+    }
 }
